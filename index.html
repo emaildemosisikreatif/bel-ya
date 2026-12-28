@@ -1,427 +1,95 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bel!-Ya - Makanan Ringan & Berat</title>
-<style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-  body{background:#fff;color:#333;line-height:1.6}
-  header{position:sticky;top:0;background:#fff;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.06);z-index:10}
-  .logo{font-size:28px;font-weight:bold;color:#ff6fa5}
-  .logo span{color:#4aa8e0}
-  nav a{margin-left:20px;text-decoration:none;color:#333;font-weight:bold;font-size:14px}
-  .hero{background:linear-gradient(135deg,#fff0f5 0%,#ffffff 55%,#e8f4fc 100%);padding:70px max(5%,calc((100% - 1100px)/2));display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;overflow:hidden}
-  .badge{display:inline-block;background:#fff;border:2px solid #ffd6e7;color:#ff6fa5;font-weight:bold;font-size:13px;padding:8px 16px;border-radius:24px;margin-bottom:20px}
-  .hero h1{font-size:52px;line-height:1.15}
-  .hero h1 .pink{color:#ff6fa5}.hero h1 .biru{color:#4aa8e0}
-  .hero p{color:#666;margin:20px 0 30px;max-width:480px}
-  .hero-btn{display:flex;gap:14px;flex-wrap:wrap}
-  .btn-menu{background:#ff6fa5;color:#fff;padding:14px 28px;border-radius:30px;text-decoration:none;font-weight:bold}
-  .btn-lokasi{background:#fff;color:#4aa8e0;border:2px solid #cde9f8;padding:12px 26px;border-radius:30px;text-decoration:none;font-weight:bold}
-  .hero-info{display:flex;gap:26px;margin-top:36px;flex-wrap:wrap}
-  .hero-info div b{font-size:20px;color:#ff6fa5;display:block}
-  .hero-info div span{font-size:13px;color:#888}
-  .hero-visual{position:relative;text-align:center}
-  .hero-foto{width:min(380px,90%);aspect-ratio:1/1;object-fit:cover;border-radius:50%;border:10px solid #fff;box-shadow:0 20px 45px rgba(255,111,165,.25)}
-  .hero-kosong{width:min(380px,90%);aspect-ratio:1/1;margin:auto;border-radius:50%;border:10px solid #fff;box-shadow:0 20px 45px rgba(255,111,165,.25);background:linear-gradient(135deg,#ffd6e7,#cde9f8);display:flex;align-items:center;justify-content:center;font-size:130px}
-  .stiker{position:absolute;background:#fff;border-radius:16px;padding:10px 16px;font-weight:bold;font-size:14px;box-shadow:0 8px 20px rgba(0,0,0,.12)}
-  .stiker-1{top:6%;left:2%;color:#ff6fa5;transform:rotate(-6deg)}
-  .stiker-2{bottom:8%;right:0;color:#4aa8e0;transform:rotate(5deg)}
-  .btn{display:inline-block;background:#25d366;color:#fff;padding:14px 28px;border-radius:30px;text-decoration:none;font-weight:bold;border:none;cursor:pointer;font-size:15px}
-  .btn-pink{background:#ff6fa5}
-  section{padding:70px max(5%,calc((100% - 1100px)/2))}
-  .bg-putih{background:#fff}.bg-pink{background:#fff0f5}.bg-biru{background:#e8f4fc}
-  h2{text-align:center;font-size:32px;margin-bottom:12px}
-  .sub{text-align:center;color:#777;margin-bottom:40px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;align-items:stretch}
-  .card{background:#fff;border:1px solid #ffe0ec;border-radius:16px;overflow:hidden;text-align:center;padding-bottom:20px;display:flex;flex-direction:column;height:100%}
-  .card h3{margin:14px 10px 6px}
-  .card p{font-size:14px;color:#777;padding:0 14px 10px}
-  .card-bawah{margin-top:auto;padding:0 14px}
-  .harga{font-size:18px;font-weight:bold;color:#4aa8e0;margin-bottom:14px}
-  .foto{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;flex-shrink:0}
-  .foto-kosong{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:64px;background:linear-gradient(135deg,#fff0f5,#e8f4fc);flex-shrink:0}
-  .qty{display:inline-flex;align-items:center;gap:14px;background:#fff0f5;border:2px solid #ffd6e7;border-radius:24px;padding:5px 10px;margin-bottom:12px}
-  .qty button{width:30px;height:30px;border-radius:50%;background:#fff;color:#ff6fa5;border:2px solid #ffd6e7;font-size:18px;font-weight:bold;cursor:pointer}
-  .qty b{min-width:20px}
-  .btn-keranjang{display:block;width:100%;background:#ff6fa5;color:#fff;border:none;padding:12px 10px;border-radius:24px;font-weight:bold;cursor:pointer;font-size:14px}
-  .di-keranjang{font-size:13px;color:#4aa8e0;font-weight:bold;margin-top:10px;min-height:20px}
-  .about{background:#fff;border-radius:20px;padding:40px;text-align:center}
-  .testi{background:#fff;border-radius:16px;padding:24px}
-  .testi b{color:#4aa8e0}
-  .kontak-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:900px;margin:auto}
-  .kontak-card{display:block;text-decoration:none;color:#333;background:#fff;border:2px solid #ffe0ec;border-radius:20px;padding:32px 20px;text-align:center;transition:.2s}
-  .kontak-card:hover{transform:translateY(-5px);box-shadow:0 10px 24px rgba(255,111,165,.18)}
-  .kontak-card .ikon{font-size:48px;display:block;margin-bottom:12px}
-  .kontak-card p{font-size:14px;color:#777}
-  .kontak-card .aksi{display:inline-block;margin-top:16px;padding:10px 22px;border-radius:24px;color:#fff;font-weight:bold;font-size:14px}
-  .wa{border-color:#c8f2d8}.wa .aksi{background:#25d366}
-  .maps{border-color:#cde9f8}.maps .aksi{background:#4aa8e0}
-  .sosmed{border-color:#ffd6e7}.sosmed .aksi{background:#ff6fa5}
-  .jam{margin-top:36px;text-align:center;background:linear-gradient(135deg,#fff0f5,#e8f4fc);border-radius:20px;padding:28px}
-  footer{background:#333;color:#fff;text-align:center;padding:40px 5%}
-  .wa-float{position:fixed;right:20px;bottom:20px;background:#25d366;color:#fff;padding:14px 20px;border-radius:30px;text-decoration:none;font-weight:bold;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:20}
-  .keranjang-float{position:fixed;right:20px;bottom:82px;background:#ff6fa5;color:#fff;border:none;padding:14px 20px;border-radius:30px;font-weight:bold;cursor:pointer;box-shadow:0 4px 14px rgba(255,111,165,.4);z-index:20;font-size:15px}
-  .keranjang-float .jumlah{background:#fff;color:#ff6fa5;border-radius:50%;padding:1px 8px;margin-left:6px}
-  .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#333;color:#fff;padding:12px 22px;border-radius:24px;font-weight:bold;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:70;white-space:nowrap}
-  .toast.muncul{opacity:1;transform:translateX(-50%) translateY(0)}
-  .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:60;overflow:auto;padding:20px}
-  .modal-box{background:#fff;max-width:520px;margin:30px auto;border-radius:20px;padding:30px}
-  .modal-box h3{text-align:center;color:#ff6fa5;margin-bottom:20px}
-  .item-keranjang{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #ffe0ec;padding:14px 0}
-  .item-keranjang small{color:#777;display:block}
-  .item-keranjang .qty{margin-bottom:0}
-  .total{display:flex;justify-content:space-between;font-size:18px;font-weight:bold;padding:18px 0}
-  .modal-box label{font-size:14px;font-weight:bold;display:block;margin:14px 0 6px}
-  .modal-box input,.modal-box textarea{width:100%;padding:12px;border:2px solid #ffe0ec;border-radius:12px;font-size:15px}
-  .modal-box .btn{display:block;width:100%;margin-top:20px;text-align:center}
-  .tutup{background:none;border:none;color:#999;cursor:pointer;width:100%;margin-top:12px;font-size:14px}
-  #halaman-admin{display:none;background:linear-gradient(135deg,#fff0f5,#e8f4fc);min-height:100vh;padding:24px}
-  .box{background:#fff;max-width:560px;margin:30px auto;border-radius:20px;padding:32px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
-  .box h1{text-align:center;color:#ff6fa5;font-size:30px}
-  .box h1 span{color:#4aa8e0}
-  .box h3{text-align:center;margin:20px 0;color:#ff6fa5}
-  .box label{font-size:14px;font-weight:bold;display:block;margin:14px 0 6px}
-  .box input,.box textarea{width:100%;padding:12px;border:2px solid #ffe0ec;border-radius:12px;font-size:15px}
-  .box .btn{display:block;width:100%;margin-top:20px;text-align:center}
-  .admin-item{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid #ffe0ec;border-radius:12px;padding:12px;margin-bottom:10px}
-  .admin-item small{color:#777;display:block}
-  .admin-item button{border:none;padding:8px 14px;border-radius:16px;font-weight:bold;cursor:pointer;color:#fff}
-  .btn-edit{background:#4aa8e0}.btn-hapus{background:#ff6fa5}
-  #panel{display:none}
-  #preview{display:none;width:160px;height:160px;object-fit:cover;border-radius:16px;margin-top:12px;border:2px solid #ffe0ec}
-  @media(max-width:800px){.hero{grid-template-columns:1fr;text-align:center;padding-top:50px}.hero p{margin-left:auto;margin-right:auto}.hero-btn,.hero-info{justify-content:center}.hero h1{font-size:38px}}
-  @media(max-width:700px){nav{display:none}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bel!-Ya | Makanan Rumahan, Order via WhatsApp</title>
+  <meta name="description" content="Makanan ringan dan berat rumahan, dibuat fresh setiap hari. Buka 08.00-20.00 WIB, order lewat WhatsApp.">
+  <meta property="og:title" content="Bel!-Ya | Makanan Rumahan">
+  <meta property="og:description" content="Dibuat fresh setiap hari. Order lewat WhatsApp.">
+  <meta property="og:type" content="website">
+  <!-- Setelah online, aktifkan dan isi alamat lengkap gambar (ukuran 1200x630):
+  <meta property="og:image" content="https://domainkamu.com/preview.jpg"> -->
+  <meta name="theme-color" content="#fbfaf8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div id="halaman-web">
-<header>
-  <div class="logo">Bel!<span>-Ya</span></div>
-  <nav>
-    <a href="#beranda">Beranda</a><a href="#tentang">Tentang Kami</a><a href="#produk">Produk</a>
-    <a href="#galeri">Galeri</a><a href="#testimoni">Testimoni</a><a href="#kontak">Kontak</a>
-  </nav>
+<header class="header">
+  <div class="wrap header-isi">
+    <a href="#beranda" class="logo">Bel!<span>-Ya</span></a>
+    <nav class="nav" id="nav">
+      <a href="#menu">Menu</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <div class="header-aksi">
+      <button class="tombol-keranjang" id="buka-keranjang">Keranjang <span id="jumlah">0</span></button>
+      <button class="tombol-nav" id="tombol-nav" aria-label="Buka navigasi" aria-expanded="false" aria-controls="nav">☰</button>
+    </div>
+  </div>
 </header>
 
-<div class="hero" id="beranda">
-  <div>
-    <span class="badge">⭐ Dipercaya pelanggan dari Google Reviews</span>
-    <h1>Makanan Rumahan,<br><span class="pink">Rasanya</span> <span class="biru">Bel!-Ya</span> Banget!</h1>
-    <p>Makanan ringan & berat buat semua kalangan, dibuat fresh dari rumah setiap hari. Sekali coba, biasanya balik lagi.</p>
-    <div class="hero-btn">
-      <a class="btn-menu" href="#produk">Lihat Menu ↓</a>
-      <a class="btn-lokasi" href="#kontak">📍 Lokasi Kami</a>
+<main>
+  <section class="hero wrap" id="beranda">
+    <p class="label">Dapur rumahan · Buka setiap hari</p>
+    <h1>Makanan rumahan,<br>dibuat <em>fresh</em> setiap hari.</h1>
+    <p class="lead">Makanan ringan dan berat untuk semua kalangan. Pilih menu, lalu order lewat WhatsApp.</p>
+    <div class="hero-aksi">
+      <a class="btn" href="#menu">Lihat menu</a>
+      <a class="btn btn-garis" data-wa href="#">Chat WhatsApp</a>
     </div>
-    <div class="hero-info">
-      <div><b>10+</b><span>Pilihan Menu</span></div>
-      <div><b>Fresh</b><span>Dibuat Setiap Hari</span></div>
-      <div><b>08-20</b><span>Buka Setiap Hari</span></div>
+  </section>
+
+  <section class="seksi wrap" id="menu">
+    <div class="seksi-judul">
+      <h2>Menu</h2>
+      <div class="filter" id="filter">
+        <button data-kategori="semua" aria-pressed="true">Semua</button>
+        <button data-kategori="berat" aria-pressed="false">Makanan berat</button>
+        <button data-kategori="ringan" aria-pressed="false">Camilan</button>
+      </div>
     </div>
+    <div class="grid" id="daftar-menu"></div>
+    <noscript><p>Aktifkan JavaScript untuk melihat menu.</p></noscript>
+  </section>
+
+  <section class="seksi wrap dua-kolom" id="tentang">
+    <h2>Tentang kami</h2>
+    <p class="lead">Bel!-Ya adalah usaha makanan rumahan. Setiap menu dibuat dengan bahan pilihan dan resep rumahan, jadi rasanya akrab di lidah.</p>
+  </section>
+
+  <section class="seksi wrap dua-kolom" id="kontak">
+    <h2>Kontak</h2>
+    <dl class="info">
+      <div><dt>WhatsApp</dt><dd><a data-wa href="#">0811-355-266</a></dd></div>
+      <div><dt>Jam buka</dt><dd>Setiap hari, 08.00 - 20.00 WIB</dd></div>
+      <div id="info-lokasi" hidden><dt>Lokasi</dt><dd><span id="alamat-teks"></span><br><a id="link-maps" target="_blank" rel="noopener">Buka di Google Maps</a></dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="footer wrap">© 2026 Bel!-Ya</footer>
+
+<dialog class="keranjang" id="keranjang" aria-labelledby="judul-keranjang">
+  <div class="keranjang-atas">
+    <h2 id="judul-keranjang">Keranjang</h2>
+    <button class="tutup" id="tutup-keranjang" aria-label="Tutup">✕</button>
   </div>
-  <div class="hero-visual">
-    <div id="hero-gambar"><div class="hero-kosong">🍽️</div></div>
-    <span class="stiker stiker-1">🍳 Menu Unggulan</span>
-    <span class="stiker stiker-2">💗 Dibuat dari Rumah</span>
-  </div>
-</div>
+  <div id="isi-keranjang"></div>
+  <p class="total"><span>Total</span><strong id="total"></strong></p>
+  <form id="form-order">
+    <label>Nama<input name="nama" required autocomplete="name"></label>
+    <label>Alamat antar / ambil sendiri<input name="alamat" required autocomplete="street-address"></label>
+    <label>Catatan (opsional)<textarea name="catatan" rows="2"></textarea></label>
+    <button class="btn btn-penuh" id="kirim">Kirim order via WhatsApp</button>
+  </form>
+</dialog>
 
-<section id="tentang" class="bg-pink">
-  <h2>Tentang Kami</h2><p class="sub">Kenalan dulu yuk</p>
-  <div class="about">
-    <p>Bel!-Ya adalah usaha makanan rumahan yang menyediakan aneka makanan ringan dan makanan berat untuk semua kalangan. Setiap menu dibuat dengan bahan pilihan dan resep rumahan, jadi rasanya akrab di lidah dan aman buat keluarga.</p><br>
-    <p>Semua produk kami adalah produk unggulan. Tinggal pilih yang kamu suka, masukin keranjang, checkout lewat WA, beres.</p>
-  </div>
-</section>
+<div class="toast" id="toast" role="status"></div>
 
-<section id="produk" class="bg-putih">
-  <h2>Katalog Produk</h2><p class="sub">Atur jumlahnya, klik Masukkan Keranjang, checkout lewat WA</p>
-  <div class="grid" id="produk-list"></div>
-</section>
-
-<section id="galeri" class="bg-biru">
-  <h2>Galeri</h2><p class="sub">Foto asli produk menyusul, ini contoh tampilannya dulu</p>
-  <div class="grid" id="galeri-list"></div>
-</section>
-
-<section id="testimoni" class="bg-pink">
-  <h2>Testimoni</h2><p class="sub">Kata mereka yang sudah order, banyak yang datang dari Google Reviews</p>
-  <div class="grid">
-    <div class="testi"><p>"Rasanya rumahan banget, porsinya pas. Bakal repeat order."</p><br><b>- Pelanggan Bel!-Ya</b></div>
-    <div class="testi"><p>"Pelayanannya ramah, order lewat WA cepat dibalas."</p><br><b>- Pelanggan Bel!-Ya</b></div>
-    <div class="testi"><p>"Camilannya enak buat teman santai, anak-anak juga suka."</p><br><b>- Pelanggan Bel!-Ya</b></div>
-  </div>
-</section>
-
-<section id="kontak" class="bg-biru">
-  <h2>Kontak & Lokasi</h2><p class="sub">Klik salah satu kartu di bawah ini, langsung nyambung</p>
-  <div class="kontak-grid">
-    <a class="kontak-card wa" href="https://wa.me/62811355266?text=Halo%20Bel!-Ya,%20saya%20mau%20order" target="_blank">
-      <span class="ikon">💬</span><h3>WhatsApp</h3><p>0811-355-266<br>Tanya menu & order di sini</p><span class="aksi">Chat Sekarang</span>
-    </a>
-    <a class="kontak-card maps" href="https://www.google.com/maps/search/?api=1&query=Semarang" target="_blank">
-      <span class="ikon">📍</span><h3>Lokasi Kami</h3><p>Bel!-Ya<br>Alamat lengkap menyusul</p><span class="aksi">Buka di Google Maps</span>
-    </a>
-    <a class="kontak-card sosmed" href="#" onclick="alert('Instagram & TikTok Bel!-Ya segera hadir ya!');return false;">
-      <span class="ikon">📸</span><h3>Instagram & TikTok</h3><p>@belya<br>Segera hadir, pantengin terus</p><span class="aksi">Segera Hadir</span>
-    </a>
-  </div>
-  <div class="jam"><h3>🕐 Jam Buka</h3><p>Setiap Hari: 08.00 - 20.00 WIB<br>Order di luar jam buka tetap bisa chat, dibalas pas kami buka ya</p></div>
-</section>
-
-<footer><p><b>Bel!-Ya</b> - Makanan Ringan & Berat</p><p>&copy; 2026 Bel!-Ya. Dibuat dengan sepenuh hati dari rumah.</p></footer>
-
-<button class="keranjang-float" onclick="bukaKeranjang()">🛒 Keranjang<span class="jumlah" id="jumlah-keranjang">0</span></button>
-<a class="wa-float" href="https://wa.me/62811355266?text=Halo%20Bel!-Ya,%20saya%20mau%20order" target="_blank">Chat WA</a>
-<div class="toast" id="toast"></div>
-</div>
-
-<div class="modal" id="modal-keranjang">
-  <div class="modal-box">
-    <h3>🛒 Keranjang Kamu</h3>
-    <div id="isi-keranjang"></div>
-    <div class="total"><span>Total</span><span id="total-keranjang">Rp 0</span></div>
-    <label>Nama Kamu</label>
-    <input id="checkout-nama" placeholder="Contoh: Budi">
-    <label>Alamat / Ambil Sendiri</label>
-    <input id="checkout-alamat" placeholder="Contoh: Jl. Merdeka No. 1 / ambil sendiri">
-    <label>Catatan (opsional)</label>
-    <textarea id="checkout-catatan" rows="2" placeholder="Contoh: nggak pedas ya kak"></textarea>
-    <button class="btn" onclick="checkoutWA()">Checkout & Bayar via WA 💬</button>
-    <button class="tutup" onclick="tutupKeranjang()">Lanjut Lihat Menu</button>
-  </div>
-</div>
-
-<div id="halaman-admin">
-  <div class="box" id="login-box">
-    <h1>Bel!<span>-Ya</span></h1><h3>🔐 Login Admin</h3>
-    <label>Password</label>
-    <input type="password" id="input-password" placeholder="Masukkan password admin">
-    <button class="btn btn-pink" onclick="login()">Masuk</button>
-    <a href="#" onclick="keWeb();return false;" style="display:block;text-align:center;margin-top:16px;color:#4aa8e0;font-size:14px">← Kembali ke Website</a>
-  </div>
-  <div class="box" id="panel">
-    <h1>Bel!<span>-Ya</span></h1><h3>⚙️ Kelola Menu</h3>
-    <div id="admin-list"></div>
-    <hr style="border:1px solid #ffe0ec;margin:24px 0">
-    <h3 id="form-judul">Tambah Menu Baru</h3>
-    <input type="hidden" id="form-index" value="-1">
-    <label>Nama Menu</label><input id="form-nama" placeholder="Contoh: Nasi Ayam Geprek">
-    <label>Foto Menu (rasio 1:1, ukuran bebas)</label>
-    <input type="file" id="form-foto" accept="image/*" onchange="previewFoto(event)">
-    <img id="preview" alt="Preview foto menu">
-    <label>Harga (kosongkan kalau mau tanya via WA)</label>
-    <input id="form-harga" type="number" placeholder="Contoh: 15000">
-    <label>Deskripsi</label>
-    <textarea id="form-desc" rows="2" placeholder="Deskripsi singkat menu"></textarea>
-    <button class="btn" onclick="simpanMenu()">Simpan Menu</button>
-    <button class="tutup" onclick="resetForm()">Bersihkan Form</button>
-    <a href="#" onclick="keWeb();return false;" style="display:block;text-align:center;margin-top:16px;color:#4aa8e0;font-size:14px">Lihat Website</a>
-    <button class="tutup" onclick="logout()">Logout</button>
-  </div>
-</div>
-
-<script>
-const PASSWORD_ADMIN = "admin123";
-const NOMOR_WA = "62811355266";
-const menuAwal = [
-  {nama:"Nasi Goreng Telur", foto:"", harga:"", desc:"Nasi goreng rumahan dengan telur mata sapi, gurihnya pas."},
-  {nama:"Nasi Rendang", foto:"", harga:"", desc:"Rendang empuk bumbu medok, teman nasi paling mantap."},
-  {nama:"Sate Ayam", foto:"", harga:"", desc:"Sate ayam bakar bumbu kacang, dibakar dadakan."},
-  {nama:"Mie Bakso", foto:"", harga:"", desc:"Mie bakso kuah kaldu hangat, baksonya kenyal."},
-  {nama:"Gado-Gado", foto:"", harga:"", desc:"Sayuran segar siram bumbu kacang, sehat dan ngenyangin."},
-  {nama:"Gorengan Tempe & Bakwan", foto:"", harga:"", desc:"Gorengan renyah buat camilan atau lauk tambahan."},
-  {nama:"Pisang Goreng", foto:"", harga:"", desc:"Pisang goreng manis legit, enak dimakan hangat-hangat."},
-  {nama:"Risoles", foto:"", harga:"", desc:"Risoles kulit lembut isi sayur, gurih di setiap gigitan."},
-  {nama:"Klepon", foto:"", harga:"", desc:"Klepon gula merah lumer, taburan kelapanya melimpah."},
-  {nama:"Keripik & Kerupuk", foto:"", harga:"", desc:"Camilan renyah buat stok di rumah, awet dan gurih."}
-];
-let produk = JSON.parse(localStorage.getItem('belya_menu')) || menuAwal;
-let keranjang = JSON.parse(localStorage.getItem('belya_keranjang')) || {};
-let pilihan = {};
-let fotoBase64 = '';
-function simpan(){ localStorage.setItem('belya_menu', JSON.stringify(produk)); }
-function simpanKeranjang(){ localStorage.setItem('belya_keranjang', JSON.stringify(keranjang)); }
-function rupiah(n){ return 'Rp ' + Number(n).toLocaleString('id-ID'); }
-
-function tampilWeb(){
-  document.getElementById('produk-list').innerHTML = produk.map((p,i)=>{
-    const jmlPilihan = pilihan[i] || 1;
-    const diKeranjang = keranjang[i] || 0;
-    return `<div class="card">
-      ${p.foto ? `<img class="foto" src="${p.foto}" alt="${p.nama}">` : `<div class="foto-kosong">🍽️</div>`}
-      <h3>${p.nama}</h3><p>${p.desc}</p>
-      <div class="card-bawah">
-        <div class="harga">${p.harga ? rupiah(p.harga) : 'Harga tanya via WA'}</div>
-        <span class="qty">
-          <button onclick="ubahPilihan(${i},-1)">−</button><b>${jmlPilihan}</b><button onclick="ubahPilihan(${i},1)">+</button>
-        </span>
-        <button class="btn-keranjang" onclick="masukkanKeranjang(${i})">🛒 Masukkan Keranjang</button>
-        <div class="di-keranjang">${diKeranjang ? '✓ Sudah ada ' + diKeranjang + ' di keranjang' : ''}</div>
-      </div>
-    </div>`;
-  }).join('');
-  const berfoto = produk.filter(p=>p.foto).slice(0,4);
-  document.getElementById('galeri-list').innerHTML = (berfoto.length ? berfoto : produk.slice(0,4)).map(p=>`
-    <div class="card" style="padding-bottom:0">${p.foto ? `<img class="foto" src="${p.foto}" alt="${p.nama}">` : `<div class="foto-kosong">🍽️</div>`}</div>`).join('');
-  const fotoPertama = produk.find(p=>p.foto);
-  if(fotoPertama) document.getElementById('hero-gambar').innerHTML = `<img class="hero-foto" src="${fotoPertama.foto}" alt="${fotoPertama.nama}">`;
-  document.getElementById('jumlah-keranjang').textContent = Object.values(keranjang).reduce((a,b)=>a+b,0);
-}
-
-function ubahPilihan(i,delta){
-  pilihan[i] = Math.max(1, (pilihan[i] || 1) + delta);
-  tampilWeb();
-}
-function masukkanKeranjang(i){
-  const jml = pilihan[i] || 1;
-  keranjang[i] = (keranjang[i] || 0) + jml;
-  pilihan[i] = 1;
-  simpanKeranjang(); tampilWeb();
-  const toast = document.getElementById('toast');
-  toast.textContent = '✓ ' + produk[i].nama + ' x' + jml + ' masuk keranjang';
-  toast.classList.add('muncul');
-  clearTimeout(toast._timer);
-  toast._timer = setTimeout(()=>toast.classList.remove('muncul'), 2000);
-}
-function ubahQtyKeranjang(i,delta){
-  keranjang[i] = (keranjang[i] || 0) + delta;
-  if(keranjang[i] <= 0) delete keranjang[i];
-  simpanKeranjang(); tampilWeb(); tampilKeranjang();
-}
-function bukaKeranjang(){ tampilKeranjang(); document.getElementById('modal-keranjang').style.display='block'; }
-function tutupKeranjang(){ document.getElementById('modal-keranjang').style.display='none'; }
-function tampilKeranjang(){
-  const isi = Object.keys(keranjang);
-  if(!isi.length){
-    document.getElementById('isi-keranjang').innerHTML = '<p style="text-align:center;color:#888;padding:20px 0">Keranjang masih kosong, yuk pilih menu dulu 🍽️</p>';
-    document.getElementById('total-keranjang').textContent = 'Rp 0';
-    return;
-  }
-  let total = 0, adaTanpaHarga = false;
-  document.getElementById('isi-keranjang').innerHTML = isi.map(i=>{
-    const p = produk[i], jml = keranjang[i];
-    if(p.harga) total += p.harga * jml; else adaTanpaHarga = true;
-    return `<div class="item-keranjang">
-      <div><b>${p.nama}</b><small>${p.harga ? rupiah(p.harga) + ' x ' + jml + ' = ' + rupiah(p.harga*jml) : 'Harga tanya via WA'}</small></div>
-      <span class="qty"><button onclick="ubahQtyKeranjang(${i},-1)">−</button><b>${jml}</b><button onclick="ubahQtyKeranjang(${i},1)">+</button></span>
-    </div>`;
-  }).join('');
-  document.getElementById('total-keranjang').textContent = rupiah(total) + (adaTanpaHarga ? ' + menu tanya harga' : '');
-}
-function checkoutWA(){
-  const isi = Object.keys(keranjang);
-  if(!isi.length) return alert('Keranjang masih kosong!');
-  const nama = document.getElementById('checkout-nama').value.trim();
-  const alamat = document.getElementById('checkout-alamat').value.trim();
-  const catatan = document.getElementById('checkout-catatan').value.trim();
-  let total = 0, adaTanpaHarga = false, baris = [];
-  isi.forEach((i,n)=>{
-    const p = produk[i], jml = keranjang[i];
-    if(p.harga){ total += p.harga*jml; baris.push(`${n+1}. ${p.nama} x${jml} = ${rupiah(p.harga*jml)}`); }
-    else { adaTanpaHarga = true; baris.push(`${n+1}. ${p.nama} x${jml} (tanya harga)`); }
-  });
-  const pesan =
-`Halo Bel!-Ya, saya mau order:
-
-${baris.join('\n')}
-
-Total: ${rupiah(total)}${adaTanpaHarga ? ' + menu tanya harga' : ''}
-Nama: ${nama || '-'}
-Alamat/Ambil: ${alamat || '-'}${catatan ? '\nCatatan: ' + catatan : ''}
-
-Ditunggu info pembayarannya ya kak, terima kasih!`;
-  window.open('https://wa.me/' + NOMOR_WA + '?text=' + encodeURIComponent(pesan), '_blank');
-}
-
-function cekHalaman(){
-  const admin = location.hash === '#admin';
-  document.getElementById('halaman-web').style.display = admin ? 'none' : 'block';
-  document.getElementById('halaman-admin').style.display = admin ? 'block' : 'none';
-  if(admin && sessionStorage.getItem('belya_admin')) masukPanel();
-  if(!admin) tampilWeb();
-}
-function keWeb(){ location.hash = ''; }
-window.addEventListener('hashchange', cekHalaman);
-function login(){
-  if(document.getElementById('input-password').value === PASSWORD_ADMIN){
-    sessionStorage.setItem('belya_admin','1'); masukPanel();
-  } else alert('Password salah!');
-}
-function masukPanel(){
-  document.getElementById('login-box').style.display='none';
-  document.getElementById('panel').style.display='block';
-  tampilAdmin();
-}
-function logout(){
-  sessionStorage.removeItem('belya_admin');
-  document.getElementById('panel').style.display='none';
-  document.getElementById('login-box').style.display='block';
-}
-function tampilAdmin(){
-  document.getElementById('admin-list').innerHTML = produk.map((p,i)=>`
-    <div class="admin-item">
-      <div style="display:flex;align-items:center;gap:12px">
-        ${p.foto ? `<img src="${p.foto}" style="width:52px;height:52px;object-fit:cover;border-radius:10px">` : `<div style="width:52px;height:52px;border-radius:10px;background:#fff0f5;display:flex;align-items:center;justify-content:center">🍽️</div>`}
-        <div><b>${p.nama}</b><small>${p.harga ? rupiah(p.harga) : 'Harga tanya via WA'}</small></div>
-      </div>
-      <div><button class="btn-edit" onclick="editMenu(${i})">Edit</button>
-      <button class="btn-hapus" onclick="hapusMenu(${i})">Hapus</button></div>
-    </div>`).join('');
-}
-function previewFoto(e){
-  const file = e.target.files[0];
-  if(!file) return;
-  const img = new Image();
-  img.onload = () => {
-    const sisi = Math.min(img.width, img.height);
-    const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = 800;
-    canvas.getContext('2d').drawImage(img, (img.width-sisi)/2, (img.height-sisi)/2, sisi, sisi, 0, 0, 800, 800);
-    fotoBase64 = canvas.toDataURL('image/jpeg', 0.8);
-    const prev = document.getElementById('preview');
-    prev.src = fotoBase64; prev.style.display = 'block';
-  };
-  img.src = URL.createObjectURL(file);
-}
-function editMenu(i){
-  const p = produk[i];
-  document.getElementById('form-judul').textContent = 'Edit Menu: ' + p.nama;
-  document.getElementById('form-index').value = i;
-  document.getElementById('form-nama').value = p.nama;
-  document.getElementById('form-harga').value = p.harga || '';
-  document.getElementById('form-desc').value = p.desc || '';
-  fotoBase64 = p.foto || '';
-  const prev = document.getElementById('preview');
-  if(fotoBase64){ prev.src = fotoBase64; prev.style.display = 'block'; } else prev.style.display = 'none';
-  window.scrollTo(0, document.body.scrollHeight);
-}
-function hapusMenu(i){
-  if(confirm('Hapus menu ' + produk[i].nama + '?')){
-    produk.splice(i,1); keranjang = {}; simpan(); simpanKeranjang(); tampilAdmin(); resetForm();
-  }
-}
-function simpanMenu(){
-  const nama = document.getElementById('form-nama').value.trim();
-  if(!nama) return alert('Nama menu wajib diisi!');
-  const data = {nama, foto:fotoBase64, harga:document.getElementById('form-harga').value, desc:document.getElementById('form-desc').value.trim()};
-  const i = Number(document.getElementById('form-index').value);
-  if(i >= 0) produk[i] = data; else produk.push(data);
-  try{ simpan(); }catch(e){ return alert('Penyimpanan penuh! Hapus beberapa menu/foto dulu ya.'); }
-  tampilAdmin(); resetForm();
-  alert('Menu tersimpan! Klik Lihat Website buat lihat hasilnya.');
-}
-function resetForm(){
-  document.getElementById('form-judul').textContent = 'Tambah Menu Baru';
-  document.getElementById('form-index').value = -1;
-  ['form-nama','form-harga','form-desc','form-foto'].forEach(id=>document.getElementById(id).value='');
-  fotoBase64 = '';
-  document.getElementById('preview').style.display = 'none';
-}
-cekHalaman();
-</script>
-
+<script src="data.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
