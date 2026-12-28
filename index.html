@@ -34,18 +34,19 @@
   .bg-putih{background:#fff}.bg-pink{background:#fff0f5}.bg-biru{background:#e8f4fc}
   h2{text-align:center;font-size:32px;margin-bottom:12px}
   .sub{text-align:center;color:#777;margin-bottom:40px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
-  .card{background:#fff;border:1px solid #ffe0ec;border-radius:16px;overflow:hidden;text-align:center;padding-bottom:20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;align-items:stretch}
+  .card{background:#fff;border:1px solid #ffe0ec;border-radius:16px;overflow:hidden;text-align:center;padding-bottom:20px;display:flex;flex-direction:column;height:100%}
   .card h3{margin:14px 10px 6px}
   .card p{font-size:14px;color:#777;padding:0 14px 10px}
+  .card-bawah{margin-top:auto;padding:0 14px}
   .harga{font-size:18px;font-weight:bold;color:#4aa8e0;margin-bottom:14px}
-  .foto{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
-  .foto-kosong{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:64px;background:linear-gradient(135deg,#fff0f5,#e8f4fc)}
+  .foto{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;flex-shrink:0}
+  .foto-kosong{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:64px;background:linear-gradient(135deg,#fff0f5,#e8f4fc);flex-shrink:0}
   .qty{display:inline-flex;align-items:center;gap:14px;background:#fff0f5;border:2px solid #ffd6e7;border-radius:24px;padding:5px 10px;margin-bottom:12px}
-  .qty button{width:30px;height:30px;border:none;border-radius:50%;background:#fff;color:#ff6fa5;border:2px solid #ffd6e7;font-size:18px;font-weight:bold;cursor:pointer}
+  .qty button{width:30px;height:30px;border-radius:50%;background:#fff;color:#ff6fa5;border:2px solid #ffd6e7;font-size:18px;font-weight:bold;cursor:pointer}
   .qty b{min-width:20px}
-  .btn-keranjang{display:block;margin:auto;background:#ff6fa5;color:#fff;border:none;padding:12px 24px;border-radius:24px;font-weight:bold;cursor:pointer;font-size:14px}
-  .di-keranjang{font-size:13px;color:#4aa8e0;font-weight:bold;margin-top:10px}
+  .btn-keranjang{display:block;width:100%;background:#ff6fa5;color:#fff;border:none;padding:12px 10px;border-radius:24px;font-weight:bold;cursor:pointer;font-size:14px}
+  .di-keranjang{font-size:13px;color:#4aa8e0;font-weight:bold;margin-top:10px;min-height:20px}
   .about{background:#fff;border-radius:20px;padding:40px;text-align:center}
   .testi{background:#fff;border-radius:16px;padding:24px}
   .testi b{color:#4aa8e0}
@@ -239,7 +240,7 @@ const menuAwal = [
 ];
 let produk = JSON.parse(localStorage.getItem('belya_menu')) || menuAwal;
 let keranjang = JSON.parse(localStorage.getItem('belya_keranjang')) || {};
-let pilihan = {}; // jumlah yang sedang dipilih di kartu, belum masuk keranjang
+let pilihan = {};
 let fotoBase64 = '';
 function simpan(){ localStorage.setItem('belya_menu', JSON.stringify(produk)); }
 function simpanKeranjang(){ localStorage.setItem('belya_keranjang', JSON.stringify(keranjang)); }
@@ -252,12 +253,14 @@ function tampilWeb(){
     return `<div class="card">
       ${p.foto ? `<img class="foto" src="${p.foto}" alt="${p.nama}">` : `<div class="foto-kosong">🍽️</div>`}
       <h3>${p.nama}</h3><p>${p.desc}</p>
-      <div class="harga">${p.harga ? rupiah(p.harga) : 'Harga tanya via WA'}</div>
-      <span class="qty">
-        <button onclick="ubahPilihan(${i},-1)">−</button><b>${jmlPilihan}</b><button onclick="ubahPilihan(${i},1)">+</button>
-      </span>
-      <button class="btn-keranjang" onclick="masukkanKeranjang(${i})">🛒 Masukkan Keranjang</button>
-      ${diKeranjang ? `<div class="di-keranjang">✓ Sudah ada ${diKeranjang} di keranjang</div>` : ''}
+      <div class="card-bawah">
+        <div class="harga">${p.harga ? rupiah(p.harga) : 'Harga tanya via WA'}</div>
+        <span class="qty">
+          <button onclick="ubahPilihan(${i},-1)">−</button><b>${jmlPilihan}</b><button onclick="ubahPilihan(${i},1)">+</button>
+        </span>
+        <button class="btn-keranjang" onclick="masukkanKeranjang(${i})">🛒 Masukkan Keranjang</button>
+        <div class="di-keranjang">${diKeranjang ? '✓ Sudah ada ' + diKeranjang + ' di keranjang' : ''}</div>
+      </div>
     </div>`;
   }).join('');
   const berfoto = produk.filter(p=>p.foto).slice(0,4);
